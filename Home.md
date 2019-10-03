@@ -1,1 +1,18 @@
 Welcome to the Autofac.Annotation wiki!
+
+大家好，欢迎关注autofac.Annotation项目
+
+Annotdation是注解的意思，在java项目里面 注解的概念和 csharp里面的 Attribute 的概念是一样的。
+
+# 本项目的目的
+
+基于参考 Java的 Spring注解方式开发思想，
+
+所有autofac容器的注册 和 装配 都是依赖标签来完成。
+
+这样一来 一方面很容易分清楚 哪些是DI 哪些非DI， 哪些是拦截器，哪些需要拦截器
+代码也好看，编程效率能够大大提升。
+
+
+# 欢迎追求代码极客精神的你来试用和反馈。
+
