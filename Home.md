@@ -13,6 +13,16 @@ Annotdation是注解的意思，在java项目里面 注解的概念和 csharp里
 这样一来 一方面很容易分清楚 哪些是DI 哪些非DI， 哪些是拦截器，哪些需要拦截器
 代码也好看，编程效率能够大大提升。
 
+# 支持的标签一览
+标签名称|使用位置 | 使用说明 
+---|---|---
+AutoConfiguration|打在class上面 | 自动装配class里面带有Bean标签的方法
+Bean|打在方法上面 | 配合AutoConfiguration标签使用
+Component|打在class上面| 自动注册
+Autowired|打在构造方法的Parameter，类的Property，类的Field | 自动装配
+PropertySource|打在class上面| 配合Value标签使用，设置Value的数据源，支持json,xml,支持资源内嵌
+Value|打在构造方法的Parameter，类的Property，类的Field| 静态数据装配
+Aspect|打在class上面 | 开启拦截器，默认注册为类拦截器，可以指定接口型拦截器
 
 # 欢迎追求代码极客精神的你来试用和反馈。
 
