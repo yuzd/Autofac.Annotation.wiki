@@ -73,11 +73,9 @@ IHandleEventAsync | 异步的事件订阅者|HandleAsync 方法
 
         var ioc = builder.Build();
 
-        var a1 = ioc.Resolve<WorkPublisher>();
+        var publisher = ioc.Resolve<WorkPublisher>();//或者直接 ioc.Resolve<IEventPublisher>()
 
-        Assert.NotNull(a1);
-        
         //下面的Publish方法调用会触发 上面的 WorkListener1 和  WorkListener2 的 Hangdle方法
-        a1.EventPublisher.Publish(new WorkModel1());
+        publisher.EventPublisher.Publish(new WorkModel1());
 ```
 
