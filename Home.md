@@ -1,8 +1,8 @@
 Welcome to the Autofac.Annotation wiki!
 
 大家好，欢迎关注autofac.Annotation项目
-
-Annotdation是注解的意思，在java项目里面 注解的概念和 csharp里面的 Attribute 的概念是一样的。
+- 本项目是autofa的一个扩展组件，[autofac](https://github.com/autofac/Autofac)是一个老牌的DI容器框架 ，支持netframework和netcore
+- Annotdation是注解的意思，在java项目里面 注解的概念和 csharp里面的 Attribute 的概念是一样的。
 
 # 本项目的目的
 
@@ -11,7 +11,7 @@ Annotdation是注解的意思，在java项目里面 注解的概念和 csharp里
 所有autofac容器的注册 和 装配 都是依赖标签来完成。
 
 这样一来 一方面很容易分清楚 哪些是DI 哪些非DI， 哪些是拦截器，哪些需要拦截器
-代码也好看，编程效率能够大大提升。
+代码也好看，吸收java的spring框架的优越的地方，配合.net语法的优越性，编程效率能够大大提升。
 
 # 支持的标签一览
 标签名称|使用位置 | 使用说明 
