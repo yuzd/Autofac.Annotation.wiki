@@ -162,11 +162,11 @@ IReturnEventAsync | 异步的事件并得到返回值订阅者|HandleAsync 方�
         a1.EventPublisher.Publish(new WorkModel1());
 
         //下面的方法会触发上面的 WorkListener1 和  WorkListener2 的 Hangdle方法 并且 触发上面的  WorkReturnListener2 的 Handle 方法并拿到返回值
-        List<WorkReturnListener2Model> sendResult = a1.EventPublisher.Send<WorkReturnListener2Model>(new WorkModel1());
+        List<WorkReturnListener2Model> sendResult = a1.EventPublisher.Publish<WorkReturnListener2Model>(new WorkModel1());
 
         //下面的方法会触发上面的 AsyncWorkListener2 的HandleAsync方法
         await a1.AsyncEventPublisher.PublishAsync(new WorkModel1());
         
         //下面的方法会触发上面的 AsyncWorkListener2 的HandleAsync方法 并且触发上面的 AsyncWorkReturnListener2 的 HandleAsync方法并拿到返回值
-        List<WorkReturnListener2Model> sendAsyncResult = await a1.AsyncEventPublisher.SendAsync<WorkReturnListener2Model>(new WorkModel1());
+        List<WorkReturnListener2Model> sendAsyncResult = await a1.AsyncEventPublisher.PublishAsync<WorkReturnListener2Model>(new WorkModel1());
 ```
