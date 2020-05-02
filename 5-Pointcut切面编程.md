@@ -42,7 +42,7 @@ Aspect是一对一的方式，我想要某个class开启拦截器功能我需要
 按照上一节Aspect的话 我需要每个controller都要配置。如果我有100个controller的画我就需要配置100次，这样我觉得太麻烦了。所以我参考了Spring的Pointcut切面编程的方式实现了一套类似的，下面看如何用Pointcut的方式方便的配置一种切面去适用于N个对象。
 
 
-### 创建一个class 上面打上Pointcut的标签 如下：
+### 定义一个切面：创建一个class 上面打上Pointcut的标签 如下：
 
 
 Pointcut标签类有如下属性：
