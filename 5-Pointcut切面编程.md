@@ -132,7 +132,7 @@ Method | 匹配目标类的方法名称(默认是%)
 
     // *Controller 代表匹配 只要是Controller结尾的类都能匹配
     // Get* 代表上面匹配成功的类下 所以是Get打头的方法都能匹配
-    [Pointcut(ClassName = "*Controller",MethodName = "Get*")]
+    [Pointcut(Class = "*Controller",Method = "Get*")]
     public class LoggerPointCut
     {
         
@@ -158,7 +158,7 @@ Around标签 | 承接了 匹配成功的类的方法的执行权（如果一个�
 ```csharp
     // *Controller 代表匹配 只要是Controller结尾的类都能匹配
     // Get* 代表上面匹配成功的类下 所以是Get打头的方法都能匹配
-    [Pointcut(ClassName = "*Controller",MethodName = "Get*")]
+    [Pointcut(Class = "*Controller",Method = "Get*")]
     public class LoggerPointCut
     {
         /// <summary>
@@ -189,7 +189,7 @@ Around标签 | 承接了 匹配成功的类的方法的执行权（如果一个�
 
     // *Controller 代表匹配 只要是Controller结尾的类都能匹配
     // Get* 代表上面匹配成功的类下 所以是Get打头的方法都能匹配
-    [Pointcut(ClassName = "*Controller",MethodName = "Get*")]
+    [Pointcut(Class = "*Controller",Method = "Get*")]
     public class LoggerPointCut
     {
         
@@ -203,7 +203,7 @@ Around标签 | 承接了 匹配成功的类的方法的执行权（如果一个�
             //执行原目标方法前
             Console.WriteLine(context.InvocationMethod.Name + "-->Start");
             //执行原目标方法
-            await aspectContext.Proceed();//只有在Around的时候才有可以执行 
+            await context.Proceed();//只有在Around的时候才有可以执行 
             //执行原目标方法后
             Console.WriteLine(context.InvocationMethod.Name + "-->End");
         }
