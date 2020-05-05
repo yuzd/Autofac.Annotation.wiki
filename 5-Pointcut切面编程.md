@@ -52,8 +52,8 @@ Pointcut标签类有如下属性：
 Name | 名称Pointcut切面的名称(默认为空，和拦截方法进行匹配，参考下面说明)
 RetType | 匹配目标类的方法的返回类型(默认是%)
 NameSpace | 匹配目标类的namespace(默认是%)
-ClassName | 匹配目标类的类名称(必填)
-MethodName | 匹配目标类的方法名称(默认是%)
+Class | 匹配目标类的类名称(必填)
+Method | 匹配目标类的方法名称(默认是%)
 
 
 ### 匹配算法
