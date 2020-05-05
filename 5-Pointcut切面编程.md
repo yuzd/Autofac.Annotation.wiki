@@ -163,6 +163,7 @@ Around标签 | 承接了 匹配成功的类的方法的执行权（如果一个�
     {
         /// <summary>
         /// 打上Before标签 代表满足匹配的方法 在执行之前会执行下面的Before()方法
+        /// 也支持使用 Task 作为返回
         /// </summary>
         [Before]
         public void Befor()
@@ -172,6 +173,7 @@ Around标签 | 承接了 匹配成功的类的方法的执行权（如果一个�
 
         /// <summary>
         /// 打上After标签 代表满足匹配的方法 在执行之前会执行下面的After()方法
+        /// 也支持使用 Task 作为返回
         /// </summary>
         [After]
         public void After()
@@ -196,14 +198,14 @@ Around标签 | 承接了 匹配成功的类的方法的执行权（如果一个�
         /// </summary>
         /// <param name="context"></param>
         [Around]
-        public void Around(AspectContext context)
+        public async Task Around(PointcutContext context)
         {
             //执行原目标方法前
-            Console.WriteLine(context.InvocationContext.MethodInvocationTarget.Name + "-->Start");
+            Console.WriteLine(context.InvocationMethod.Name + "-->Start");
             //执行原目标方法
-            context.InvocationProceedInfo.Invoke();
+            await aspectContext.Proceed();//只有在Around的时候才有可以执行 
             //执行原目标方法后
-            Console.WriteLine(context.InvocationContext.MethodInvocationTarget.Name + "-->End");
+            Console.WriteLine(context.InvocationMethod.Name + "-->End");
         }
     }
 ```
@@ -211,12 +213,12 @@ Around标签 | 承接了 匹配成功的类的方法的执行权（如果一个�
 #### 执行方法的参数说明：
 执行方法的参数可以是DI容器的类型，会在执行时自动注入进来，可以使用Autowired，Value等标签来修饰参数。
 
-还有一个特殊的执行参数可以注入，那就是AspectContext，这个类型里面你可以获取到被拦截的方法的信息，以及执行原方法的委托。
+还有一个特殊的执行参数可以注入，那就是PointcutContext ，这个类型里面你可以获取到被拦截的方法的信息，以及执行原方法的委托。
 
 
 注意：这个执行后 有2种 
 - 正常执行成功
-- 有异常,若方法参数注入了AspectContext 那么可以通过Exception属性值获得异常内容
+- 有异常,若方法参数注入了PointcutContext 那么可以通过Exception属性值获得异常内容
 
 
 ### 按照上面的配置 
