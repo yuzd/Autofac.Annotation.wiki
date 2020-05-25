@@ -21,8 +21,9 @@ Bean|打在方法上面 | 配合AutoConfiguration标签使用
 Component|打在class上面| 自动注册
 Autowired|打在构造方法的Parameter，类的Property，类的Field | 自动装配
 PropertySource|打在class上面| 配合Value标签使用，设置Value的数据源，支持json,xml,支持资源内嵌
-Value|打在构造方法的Parameter，类的Property，类的Field| 静态数据装配
+Value|打在构造方法的Parameter，类的Property，类的Field| 静态数据装配，支持强大的EL表达式
 Aspect|打在class上面 | 开启拦截器，默认注册为类拦截器，可以指定接口型拦截器
+Pointcut|打在class上面 | 切面配置,一个切面拦截N多个对象
 
 # 欢迎追求代码极客精神的你来试用和反馈。
 
