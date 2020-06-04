@@ -24,7 +24,7 @@ builder.Populate(services);
 // 但是必须得打【Compoment】标签注册到autofac容器才行,注意：每个controller都得打
 
  [Component]
-public class HomeController : ControllerBase
+public class HomeController : Controller
 {
 
 }
