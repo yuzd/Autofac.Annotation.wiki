@@ -29,3 +29,4 @@ public class HomeController : ControllerBase
 }
 ```
 
+### 按照上面的配置后 controller的实例的创建就是autofac创建的，那么拦截器或者pointcut切面 就可以作用在controller这一层啦
