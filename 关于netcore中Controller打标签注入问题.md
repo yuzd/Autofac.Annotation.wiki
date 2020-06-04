@@ -20,7 +20,8 @@ builder.Populate(services);
 
 ```csharp
 
-//除了上面那段代码以外，只能实现autofac去创建controller对象 ，但是必须得打【Compoment】标签注册到autofac容器才行
+//除了上面那段代码以外，只能实现autofac去创建controller对象
+// 但是必须得打【Compoment】标签注册到autofac容器才行,注意：每个controller都得打
 
  [Component]
 public class HomeController : ControllerBase
