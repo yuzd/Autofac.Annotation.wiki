@@ -22,7 +22,6 @@ Component|打在class上面| 自动注册
 Autowired|打在构造方法的Parameter，类的Property，类的Field | 自动装配
 PropertySource|打在class上面| 配合Value标签使用，设置Value的数据源，支持json,xml,支持资源内嵌
 Value|打在构造方法的Parameter，类的Property，类的Field| 静态数据装配，支持强大的EL表达式
-Aspect|打在class上面 | 开启拦截器，默认注册为类拦截器，也可以指定为接口型拦截器(和pointcut的区别是它是打在哪个class哪个才会生效)
 Pointcut|打在class上面 | 切面配置,一个切面拦截N多个对象
 Import|打在继承了ImportSelector的class上面 | 扩展注册Component
 # 欢迎追求代码极客精神的你来试用和反馈,我们一起完善！
