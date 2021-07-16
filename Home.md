@@ -24,5 +24,13 @@ PropertySource|打在class上面| 配合Value标签使用，设置Value的数据
 Value|打在构造方法的Parameter，类的Property，类的Field| 静态数据装配，支持强大的EL表达式
 Pointcut|打在class上面 | 切面配置,一个切面拦截N多个对象,配合Before After AfterReturn AfterThrows Around 实现拦截器链
 Import|打在继承了ImportSelector的class上面 | 扩展注册Component
+Order|打在了class上面,和Compoment一起使用| 值越小的越先加载
+Conditional|打在class或者方法上面| 条件加载,自定义实现的
+ConditionOnBean|打在标有Bean注解的方法上面| 条件加载
+ConditionOnMissingBean|打在标有Bean注解的方法上面| 条件加载
+ConditionOnClass|打在class或者方法上面| 条件加载
+ConditionOnMissingClass|打在class或者方法上面| 条件加载
+ConditionOnProperty|打在class或者方法上面| 条件加载
+ConditionOnProperties|打在class或者方法上面| 条件加载
 # 欢迎追求代码极客精神的你来试用和反馈,我们一起完善！
 
