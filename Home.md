@@ -1,8 +1,11 @@
 Welcome to the Autofac.Annotation wiki!
 
-大家好，欢迎关注autofac.Annotation项目
-- 本项目是autofa的一个扩展组件，[autofac](https://github.com/autofac/Autofac)是一个老牌的DI容器框架 ，支持netframework和netcore
+大家好，欢迎关注autofac.Annotation项目，几年前公司转java技术栈接触到了Spring项目，很优秀，源码嚼了很多遍于是很想尝试把这套东西用在.net平台上。社区有个Spring.net项目已经多年不维护了，而且还是xml配置模式非基于注解的，无法与现有的SpringBoot项目同日而语。在SpringBoot项目中的常用的注解和扩展机制我都在这个项目中实现了，可以看下面介绍的已实现的功能一览！
+
 - Annotdation是注解的意思，在java项目里面 注解的概念和 csharp里面的 Attribute 的概念是一样的。
+- 本项目是基于Autofac(巨人的肩膀)的基础之上构建，选择用Autofac是它扩展性非常好，在实现Spring的细节上提供了便捷
+- 本项目的所有实现都参考Spring的设计思想，但是并不是纯粹的把java的代码换成csharp，功能上效果是和Spring看齐的，但代码实现上是自己实现的
+
 
 # 本项目的目的
 
@@ -34,5 +37,4 @@ ConditionOnProperty|打在class或者方法上面| 条件加载
 ConditionOnProperties|打在class或者方法上面| 条件加载
 PostConstruct|打在方法上面| 当类初始化完成后调用
 PreDestory|打在方法上面| 当容器Dispose前调用
-# 欢迎追求代码极客精神的你来试用和反馈,我们一起完善！
 
