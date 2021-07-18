@@ -32,5 +32,7 @@ ConditionOnClass|打在class或者方法上面| 条件加载
 ConditionOnMissingClass|打在class或者方法上面| 条件加载
 ConditionOnProperty|打在class或者方法上面| 条件加载
 ConditionOnProperties|打在class或者方法上面| 条件加载
+PostConstruct|打在方法上面| 当初始化完成后调用
+PreDestory|打在方法上面| 当容器Dispose前调用
 # 欢迎追求代码极客精神的你来试用和反馈,我们一起完善！
 
