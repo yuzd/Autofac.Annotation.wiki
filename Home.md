@@ -37,4 +37,5 @@ ConditionOnProperty|打在class或者方法上面| 条件加载
 ConditionOnProperties|打在class或者方法上面| 条件加载
 PostConstruct|打在方法上面| 当类初始化完成后调用
 PreDestory|打在方法上面| 当容器Dispose前调用
+DependsOn|可以配合Bean和Component使用| A的实例化依赖另一个B的实例化,但是A并不需要持有一个B的对象
 
