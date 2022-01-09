@@ -32,6 +32,6 @@ public class HomeController : Controller
 
 ### 按照上面的配置后 controller的实例的创建就是autofac创建的，那么拦截器或者pointcut切面 就可以作用在controller这一层啦
 
-但是要注意，如果用到拦截器或者PointCut切面功能，需要保证你的方法需要是public virtual 
+但是要注意，如果用到拦截器或者PointCut切面功能，需要保证你的方法需要是public virtual （因为默认是动态代理的类型是class，如果是interface的话是不需要的，具体原因可以参考拦截器那里有说明）
 
 ![image](https://dimg04.c-ctrip.com/images/0v5561200098lrlsy991A.png)
