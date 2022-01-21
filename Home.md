@@ -22,7 +22,7 @@ Welcome to the Autofac.Annotation wiki!
 AutoConfiguration|打在class上面 | 自动装配class里面带有Bean标签的方法
 Bean|打在方法上面 | 配合AutoConfiguration标签使用
 Component|打在class上面| 自动注册
-Autowired|打在构造方法的Parameter，类的Property，类的Field | 自动装配
+Autowired|打在构造方法的Parameter，类的Property，类的Field，类的方法 | 自动装配
 PropertySource|打在class上面| 配合Value标签使用，设置Value的数据源，支持json,xml,支持资源内嵌
 Value|打在构造方法的Parameter，类的Property，类的Field| 静态/动态(例如nacos)数据装配，支持强大的EL表达式
 Pointcut|打在class上面 | 切面配置,一个切面拦截N多个对象,配合Before After AfterReturn AfterThrows Around 实现拦截器链
