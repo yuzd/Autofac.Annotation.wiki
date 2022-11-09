@@ -290,7 +290,7 @@ Around标签 | 环绕目标方法，承接了匹配成功的类的方法的执�
 匹配结果：false |  "_" |  "CX"
 匹配结果：false |  "[ABCD]" |  ""
 匹配结果：true |  "[ABCD]" |  "A"
-匹配结果：true |  "[ABCD]" |  "b"
+匹配结果：false |  "[ABCD]" |  "b" // 因为区分大小写
 匹配结果：false |  "[ABCD]" |  "X"
 匹配结果：false |  "[ABCD]" |  "AB"
 匹配结果：true |  "[B-D]" |  "C"
@@ -298,7 +298,15 @@ Around标签 | 环绕目标方法，承接了匹配成功的类的方法的执�
 匹配结果：false |  "[B-D]" |  "A"
 匹配结果：false |  "[^B-D]" |  "C"
 匹配结果：false |  "[^B-D]" |  "D"
-匹配结果：true |  "[^B-D]" |  "A"
+匹配结果：true |  "[^B-D]" |  "A"  // 不是B或者C或者D打头
+匹配结果：true |  "[^BCD]" |  "A" // 不是B或者C或者D打头
+匹配结果：false|  "[^(abc)]" |  "abc" //不是abc打头
+匹配结果：true|  "[^(abc)]" |  "abd"
+匹配结果：false|  "[^(abc)(def)]" |  "def" /不是abc或者def打头
+匹配结果：false|  "[^(abc)(def)]" |  "abc"
+匹配结果：true |  "[^(abc)(def)]" |  "edf"
+匹配结果：true |  "[(abc)(def)]" |  "abc" // 是abc或者def打头
+匹配结果：false|  "[(abc)]" |  "def"
 匹配结果：true |  "%TEST[ABCD]XXX" |  "lolTESTBXXX"
 匹配结果：false |  "%TEST[ABCD]XXX" |  "lolTESTZXXX"
 匹配结果：false |  "%TEST[^ABCD]XXX" |  "lolTESTBXXX"
