@@ -270,6 +270,47 @@ Around标签 | 环绕目标方法，承接了匹配成功的类的方法的执�
 
 ### 关于顺序是和上一节说的[[Aspect](https://github.com/yuzd/Autofac.Annotation/wiki/4.Aspect%E6%8B%A6%E6%88%AA%E5%99%A8)]是一致的
 
+
+### 如果一个方法上存在多个切面，如何排除指定切面？
+```csharp
+
+[Pointcut(NameSpace = "Autofac.Annotation.Test.issue31", AttributeType = typeof(ExceptionAttIgnore1Attribute))]
+public class TestIgnoreAopClass1
+{
+    [Before]
+    public void befor()
+    {
+    }
+}
+
+[Pointcut(NameSpace = "Autofac.Annotation.Test.issue31", AttributeType = typeof(ExceptionAttIgnore2Attribute))]
+public class TestIgnoreAopClass2
+{
+    [Before]
+    public void befor()
+    {
+    }
+}
+
+public interface InterIgnoreAop2
+{
+    [ExceptionAttIgnore1Attribute]
+    [ExceptionAttIgnore2Attribute]
+    void sayIgnore();
+}
+
+[Component]
+public class IgnoreAop2 : InterIgnoreAop2
+{
+    // 如果不打上[IgnoreAop]注解的话，那么切面TestIgnoreAopClass1和切面TestIgnoreAopClass2都会走
+    [IgnoreAop] //打上的话，就都不会走了
+    // [IgnoreAop(Target = new[] { typeof(TestIgnoreAopClass1)})] // 这样就只会走切面TestIgnoreAopClass1
+    public virtual void sayIgnore()
+    {
+    }
+}
+```
+
 ### Pointcut和Aspect同时存在
 先走Pointcut的逻辑，然后再走Aspect的逻辑
 
