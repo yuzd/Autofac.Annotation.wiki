@@ -312,7 +312,7 @@ public class IgnoreAop2 : InterIgnoreAop2
 ```
 
 ### AOP遇到死锁问题
-想必大家都知道在winform/wpf/asp.net等有异步上下文的场景中，同步代码调用异步代码且Wait异步结果会导致死锁问题。
+想必大家都知道在winform/wpf/asp.net等有异步上下文的场景中，同步代码调用异步代码且Wait异步结果会导致死锁问题(ASP.NET Core没有此问题)。
 
 那么该问题在AOP中会是怎样呢？
 
