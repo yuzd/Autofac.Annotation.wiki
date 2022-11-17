@@ -311,6 +311,78 @@ public class IgnoreAop2 : InterIgnoreAop2
 }
 ```
 
+### AOP遇到死锁问题
+想必大家都知道在winform/wpf/asp.net等有异步上下文的场景中，同步代码调用异步代码且Wait异步结果会导致死锁问题。
+
+那么该问题在AOP中会是怎样呢？
+
+举例：在wpf中同步的click事件中调用另外一个方法，这个方法是会被AOP的
+```csharp
+        //wpf的click事件
+        private void ButtonBase_OnClick(object sender, RoutedEventArgs e)
+        {
+            //参考下发代码 TestController的controllerTest方法是同步方法，会被AOP
+            var abd = container.Resolve<TestController>().controllerTest();
+        }
+
+    [Component]
+    public class TestController
+    {
+        [AfterAopTestAttribute]
+        public virtual string controllerTest()
+        {
+            Console.WriteLine(111);
+            return "abc";
+        }
+    }
+ 
+    public class AfterAopTestAttribute : AspectAfter
+    {
+        public override async Task After(AspectContext aspectContext, object result)
+        {
+            // 注意这里，当同步方法被aop ，当调用同步方法走到这里会被卡死
+            await aspectContext.ComponentContext.Resolve<Serial>().Send();
+        }
+    }
+    [Component]
+    public class Serial
+    {
+        public virtual async Task Send()
+        {
+            await Task.Delay(100);
+            Console.WriteLine("aaa");
+        }
+    }
+```
+
+![image](https://images4.c-ctrip.com/target/0zb4312000a69rxjuCD88.png)
+
+当执行到After拦截器时候，
+如果不加.ConfigureAwait(false) 会造成死锁，所以在本框架的aop执行流程里面，会自动将aop执行逻辑包裹.ConfigureAwait(false)
+遇到阻塞死锁的时候会直接不等待，所以那上面代码的效果就是 await Task.Delay(100); 不会死锁，会`异步`出去,不等待它了
+
+另外本框架的aop执行逻辑会自动检测死锁，比如改成如下：
+
+```csharp 
+    public class AfterAopTestAttribute : AspectAfter
+    {
+        public override async Task After(AspectContext aspectContext, object result)
+        {
+            // 会直接触发死锁检测，报异常出来
+            aspectContext.ComponentContext.Resolve<Serial>().Send().ConfigureAwait(false).GetAwaiter().GetResult();
+        }
+
+    }
+```
+![image](https://images4.c-ctrip.com/target/0zb1n12000a69rmdm7270.png)
+
+本框架的aop执行自带死锁检测，调试的时候可以看到错误内容，可以定位到是哪个方法造成了死锁
+检测到死锁会异常终止程序
+至少不会卡死！
+
+
+
+
 ### Pointcut和Aspect同时存在
 先走Pointcut的逻辑，然后再走Aspect的逻辑
 
