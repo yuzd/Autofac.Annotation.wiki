@@ -55,8 +55,14 @@ RetType | 匹配目标类的方法的返回类型(默认是%)
 NameSpace | 匹配目标类的namespace(默认是%)
 ClassName | 匹配目标类的类名称(和下面的AttributeType参数二选一必填)
 AttributeType | 匹配特定的标签(和上面的ClassName参数二选一必填)
+AttributeFlag | 当指定了AttributeType时可以用此值来扩展(具体看下面)
 MethodName | 匹配目标类的方法名称(默认是%)
 
+##### AttributeFlag（指定按照AttributeType来匹配时生效）
+
+- NONE(默认值,代表打了AttributeType才匹配)
+- AssignableFrom 代表打了AttributeType或者AttributeType的父类(排除Abstract类型)的都会被匹配
+- AssignableTo 代表打了AttributeType或者AttributeType的子类的都会被匹配
 
 ### 切面如何匹配
 
@@ -90,7 +96,17 @@ MethodName | 匹配目标类的方法名称(默认是%)
     }
 ```
 
+```csharp
 
+    // 打了TestPointAttributes1注解的Component都会被识别
+    [Pointcut(AttributeType = typeof(TestPointAttributes1))]
+    //  因为设置了AssignableFrom 代表打了TestPointAttributes1和它的父类(排除Abstract类型)都会被识别
+    //[Pointcut(AttributeType = typeof(TestPointAttributes1),AttributeFlag = AssignableFlag.AssignableFrom)]
+    public class LoggerPointCut
+    {
+        
+    }
+```
 ### 定义好了一个Pointcut切面后 需要定义这个切面的拦截方法(也叫切入点)
 
 
