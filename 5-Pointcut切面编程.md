@@ -134,7 +134,7 @@ Around标签 | 环绕目标方法，承接了匹配成功的类的方法的执�
 - AfterReturn切入点 可以指定Returing参数，可以把目标方法的返回注入进来
 - AfterThrows切入点 可以指定 Throwing参数，可以把目标方法抛出的异常注入进来
 - 只要你参数类型是你注册到DI容器，运行时会自动从DI容器把类型注入进来
-- 如果是指定Attribute扫描的，可以把这个Attribute注入进来《[参考这个](https://github.com/yuzd/Autofac.Annotation/blob/master/test/test6/PointcutTest.cs#L171-L176)》
+- 如果是指定Attribute扫描的，支持方法注入这个Attribute进来《[参考这个](https://github.com/yuzd/Autofac.Annotation/blob/master/test/test6/PointcutTest.cs#L171-L176)》
 - 支持方法注入当前是哪个PointCut《[参考这个](https://github.com/yuzd/Autofac.Annotation/blob/master/test/issue31/TestPointcutInject.cs#L43-L44)》
 - 可以使用[Autowired](https://github.com/yuzd/Autofac.Annotation/wiki/2.Component%E5%92%8CAutowired%E5%92%8CImport#autowired%E8%87%AA%E5%8A%A8%E8%A3%85%E9%85%8D)，[Value](https://github.com/yuzd/Autofac.Annotation/wiki/3.PropertySource%E5%92%8CValue#value%E8%A3%85%E9%85%8D%E6%95%B0%E6%8D%AE%E6%BA%90%E9%87%8C%E9%9D%A2%E7%9A%84%E5%80%BC)标签来修饰参数
 
