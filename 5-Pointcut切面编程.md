@@ -322,7 +322,7 @@ public class IgnoreAop2 : InterIgnoreAop2
 {
     // 如果不打上[IgnoreAop]注解的话，那么切面TestIgnoreAopClass1和切面TestIgnoreAopClass2都会走
     [IgnoreAop] //打上的话，就都不会走了
-    // [IgnoreAop(Target = new[] { typeof(TestIgnoreAopClass1)})] // 这样就只会走切面TestIgnoreAopClass1
+    // [IgnoreAop(Target = new[] { typeof(TestIgnoreAopClass1)})] // 这样就只会走切面TestIgnoreAopClass2
     public virtual void sayIgnore()
     {
     }
