@@ -14,8 +14,10 @@ builder.Populate(services);
 ![image](https://images4.c-ctrip.com/target/zb0h1h000001ho93o42CB.png)
 
 ```csharp
-//这行代码代表 controller的实例的创建交给autofac容器处理 
+     //这行代码代表 controller的实例的创建交给autofac容器处理 
      services.Replace(ServiceDescriptor.Transient<IControllerActivator, ServiceBasedControllerActivator>());
+     //这行代码代表 PageModel的实例的创建交给autofac容器处理 (pagemodel是razor的概念)
+     services.Replace(ServiceDescriptor.Transient<IPageModelActivatorProvider, ServiceBasedPageModelActivatorProvider>());
 ```
 
 ```csharp
