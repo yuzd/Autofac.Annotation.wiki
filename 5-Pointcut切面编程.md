@@ -58,6 +58,8 @@ AttributeType | 匹配特定的标签(和上面的ClassName参数二选一必填
 AttributeFlag | 当指定了AttributeType时可以用此值来扩展(具体看下面)
 MethodName | 匹配目标类的方法名称(默认是%)
 
+tip: 打了Pointcut的class，框架会注册为单例
+
 ##### AttributeFlag（指定按照AttributeType来匹配时生效）
 
 - NONE(默认值,代表打了AttributeType才匹配)
