@@ -58,8 +58,6 @@ AttributeType | 匹配特定的标签(和上面的ClassName参数二选一必填
 AttributeFlag | 当指定了AttributeType时可以用此值来扩展(具体看下面)
 MethodName | 匹配目标类的方法名称(默认是%)
 
-tip: 打了Pointcut的class，框架会注册为单例
-
 ##### AttributeFlag（指定按照AttributeType来匹配时生效）
 
 - NONE(默认值,代表打了AttributeType才匹配)
@@ -405,6 +403,12 @@ public class IgnoreAop2 : InterIgnoreAop2
 
 ### Pointcut和Aspect同时存在
 先走Pointcut的逻辑，然后再走Aspect的逻辑
+
+### 注意事项
+
+tip: 打了Pointcut的class，框架会注册为单例，不要里面定义共享属性，会有并发问题（如下图）
+![(ARL _W P(S683%DGR))RJ0](https://github.com/yuzd/Autofac.Annotation/assets/16083659/b0a0afaf-48a4-4456-bcc0-1e931d93d73f)
+
 
 
 ### 关于字符串匹配的举例：
